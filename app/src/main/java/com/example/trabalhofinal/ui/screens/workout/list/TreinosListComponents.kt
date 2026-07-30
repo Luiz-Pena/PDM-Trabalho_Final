@@ -18,6 +18,7 @@ import com.example.trabalhofinal.data.local.SerieEntity
 import com.example.trabalhofinal.data.local.TreinoEntity
 import com.example.trabalhofinal.ui.components.TreinoCard
 
+// Biblioteca do Experimental instável/experimental
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TreinosListTopBar(

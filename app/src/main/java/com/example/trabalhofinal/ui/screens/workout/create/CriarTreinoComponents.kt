@@ -119,6 +119,7 @@ fun DadosBasicosSecao(
     }
 }
 
+// Função extensão
 fun LazyListScope.ExerciciosSelecionadosSecao(
     exerciciosSelecionados: SnapshotStateList<ExercicioSelecionado>
 ) {
@@ -187,6 +188,7 @@ fun BuscaEFiltroSecao(
     }
 }
 
+// Função Extensão
 fun LazyListScope.ListaExerciciosDisponiveis(
     isLoading: Boolean,
     exerciciosFiltrados: List<ExercicioEntity>,

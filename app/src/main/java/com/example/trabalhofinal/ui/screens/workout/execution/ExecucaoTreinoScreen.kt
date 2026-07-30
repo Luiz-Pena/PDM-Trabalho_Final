@@ -23,6 +23,7 @@ fun ExecucaoTreinoScreen(
     
     val seriesConcluidas = remember { mutableStateMapOf<Long, Boolean>() }
 
+    // Corrotina, quando os parametros muda executa o codigo
     LaunchedEffect(mostrarTimer, tempoRestante) {
         if (mostrarTimer && tempoRestante > 0) {
             delay(1000)

@@ -62,11 +62,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
 
     private val db = MeuAppDatabase.getDatabase(application)
+    val ktorClient = KtorClient.httpClient
+    val apiService = WgerApiService(client = ktorClient)
     private val exercicioRepository: ExercicioRepository
 
     init {
         exercicioRepository = ExercicioRepository(
-            api = RetrofitClient.wgerApi,
+            apiService = apiService,
             exercicioDao = db.exercicioDao()
         )
 

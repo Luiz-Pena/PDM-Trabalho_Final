@@ -63,7 +63,7 @@ fun FormularioPerfil(onGerar: (PerfilUsuario) -> Unit) {
 
         Text("Sexo:")
         Row {
-            Sexo.values().forEach { s ->
+            Sexo.entries.forEach { s ->
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { sexo = s }) {
                     RadioButton(selected = (sexo == s), onClick = { sexo = s })
                     Text(if (s == Sexo.MASCULINO) "Masc" else "Fem")
@@ -73,7 +73,7 @@ fun FormularioPerfil(onGerar: (PerfilUsuario) -> Unit) {
         }
 
         Text("Nível de Atividade:")
-        NivelAtividade.values().forEach { nivel ->
+        NivelAtividade.entries.forEach { nivel ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { nivelAtividade = nivel }) {
                 RadioButton(selected = (nivelAtividade == nivel), onClick = { nivelAtividade = nivel })
                 Text(nivel.label, fontSize = 14.sp)
@@ -81,7 +81,7 @@ fun FormularioPerfil(onGerar: (PerfilUsuario) -> Unit) {
         }
 
         Text("Objetivo:")
-        Objetivo.values().forEach { obj ->
+        Objetivo.entries.forEach { obj ->
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { objetivo = obj }) {
                 RadioButton(selected = (objetivo == obj), onClick = { objetivo = obj })
                 Text(obj.label)

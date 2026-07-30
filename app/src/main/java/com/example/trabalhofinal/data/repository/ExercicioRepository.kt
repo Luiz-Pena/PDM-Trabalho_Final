@@ -3,23 +3,25 @@ package com.example.trabalhofinal.data.repository
 import android.util.Log
 import com.example.trabalhofinal.data.local.ExercicioDao
 import com.example.trabalhofinal.data.local.ExercicioEntity
-import com.example.trabalhofinal.data.remote.WgerApi
+import com.example.trabalhofinal.data.remote.WgerApiService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class ExercicioRepository (
-    private val api: WgerApi,
+class ExercicioRepository(
+    private val apiService: WgerApiService,
     private val exercicioDao: ExercicioDao
 ) {
     suspend fun sincronizarExerciciosSeNecessario(forcar: Boolean = false) {
+        // Thread não-principal pra nao travar
         withContext(Dispatchers.IO) {
-             try {
+            try {
                 val totalNoBanco = exercicioDao.count()
                 Log.d("ExercicioRepository", "Total de exercícios no banco: $totalNoBanco")
-                
+
                 if (totalNoBanco > 0 && !forcar) {
                     Log.d("ExercicioRepository", "Já existem dados, pulando sincronização.")
                     return@withContext
+                    // Abortar ~Sincronização~ (é muito bom)
                 }
 
                 if (forcar) {
@@ -28,18 +30,17 @@ class ExercicioRepository (
                 }
 
                 Log.d("ExercicioRepository", "Iniciando sincronização com API (exerciseinfo)...")
-                
-                // IDs de Idioma: 7=PT, 2=EN, 1=DE, 12=FR
-                val idiomasParaTentar = listOf(7, 2, null) 
+
+                // 7=PT, 2=EN, 1=DE, 12=FR
+                val idiomasParaTentar = listOf(7, 2, null)
                 var entidades = emptyList<ExercicioEntity>()
 
                 for (idioma in idiomasParaTentar) {
                     Log.d("ExercicioRepository", "Tentando sincronizar idioma: $idioma")
                     try {
-                        // Aumentamos o limite para 500 para pegar mais exercícios já que estamos filtrando
-                        val response = api.getExerciseInfo(language = idioma, limit = 500)
+                        val response = apiService.getExerciseInfo(language = idioma, limit = 500)
                         Log.d("ExercicioRepository", "Exercícios recebidos para idioma $idioma: ${response.results.size}")
-                        
+
                         val mapped = response.results.mapNotNull { info ->
                             val translation = if (idioma != null) {
                                 info.translations.find { it.language == idioma }
@@ -58,11 +59,9 @@ class ExercicioRepository (
                                 )
                             }
                         }
-                        
-                        // Filtramos para dar preferência a quem tem imagem se possível, 
-                        // mas aceitamos sem imagem se houverem poucos no idioma.
+
                         val comImagem = mapped.filter { !it.imagemUrl.isNullOrEmpty() }
-                        val resultadoFinal = if (comImagem.size >= 20) mapped else mapped
+                        val resultadoFinal = if (comImagem.size >= 20) comImagem else mapped
 
                         if (resultadoFinal.size >= 30 || (idioma != 7 && resultadoFinal.isNotEmpty())) {
                             entidades = resultadoFinal
@@ -82,7 +81,7 @@ class ExercicioRepository (
                 } else {
                     Log.w("ExercicioRepository", "Nenhum exercício válido para salvar em nenhum dos idiomas tentados.")
                 }
-                
+
             } catch (e: Exception) {
                 Log.e("ExercicioRepository", "Erro fatal na sincronização", e)
                 throw e

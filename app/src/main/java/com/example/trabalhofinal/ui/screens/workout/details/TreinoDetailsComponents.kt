@@ -24,6 +24,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+// Biblioteca do Experimental instável/experimental
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TreinoTopBar(onVoltar: () -> Unit) {
